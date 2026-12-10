@@ -7,14 +7,18 @@ const combatantInitiativeInput = document.getElementById("combatant-initiative")
 const combatantList = document.getElementById("combatant-list");
 
 const combatants = [];
+let nextCombatantId = 1;
 
 let round = 1;
 let currentTurnIndex = 0;
+let encounterStarted = false;
 
 nextTurnButton.addEventListener("click", () => {
     if (combatants.length === 0) {
         return;
     }
+
+    encounterStarted = true;
 
     currentTurnIndex += 1;
 
@@ -46,13 +50,25 @@ combatantForm.addEventListener("submit", (event) => {
         return;
     }
 
+    const currentCombatant = combatants[currentTurnIndex];
+    const currentCombatantId = currentCombatant ? currentCombatant.id : null;
+
     const combatant = {
+        id: nextCombatantId,
         name: name,
         initiative: initiative
     };
 
+    nextCombatantId += 1;
+
     combatants.push(combatant);
     combatants.sort((a, b) => b.initiative - a.initiative);
+
+    if (encounterStarted && currentCombatantId !== null) {
+        currentTurnIndex = combatants.findIndex((combatant) => combatant.id === currentCombatantId);
+    } else {
+        currentTurnIndex = 0;
+    }
 
     renderCombatants();
 
