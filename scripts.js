@@ -34,6 +34,7 @@ nextTurnButton.addEventListener("click", () => {
 resetRoundButton.addEventListener("click", () => {
     round = 1;
     currentTurnIndex = 0;
+    encounterStarted = false;
     
     roundDisplay.textContent = "Round: " + round;
     renderCombatants();
@@ -84,7 +85,47 @@ function renderCombatants() {
         if (index === currentTurnIndex) {
             listItem.textContent = "-> " + listItem.textContent;
         }
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.textContent = "Remove";
+
+        removeButton.addEventListener("click", () => {
+            removeCombatant(combatant.id);
+        });
+
+        listItem.append(removeButton);
         
         combatantList.appendChild(listItem);
     }
+}
+
+function removeCombatant(id) {
+    const removeIndex = combatants.findIndex((combatant) => combatant.id === id);
+
+    if (removeIndex === -1) {
+        return;
+    }
+
+    const currentCombatantId = combatants[currentTurnIndex].id;
+
+    combatants.splice(removeIndex, 1);
+
+    if (combatants.length === 0) {
+        currentTurnIndex = 0;
+        round = 1;
+        encounterStarted = false;
+    } else if (!encounterStarted) {
+        currentTurnIndex = 0;
+    } else if (id === currentCombatantId) {
+        currentTurnIndex = removeIndex;;
+        if (currentTurnIndex >= combatants.length) {
+            currentTurnIndex = 0;
+            round += 1;
+        }
+    } else {
+        currentTurnIndex = combatants.findIndex((combatant) => combatant.id === currentCombatantId);
+    }
+
+    roundDisplay.textContent = "Round: " + round;
+    renderCombatants();
 }
