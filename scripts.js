@@ -1,5 +1,5 @@
 const roundDisplay = document.getElementById("round-display");
-const nextRoundButton = document.getElementById("next-round-button");
+const nextTurnButton = document.getElementById("next-turn-button");
 const resetRoundButton = document.getElementById("reset-round-button");
 const combatantForm = document.getElementById("combatant-form");
 const combatantNameInput = document.getElementById("combatant-name");
@@ -9,15 +9,30 @@ const combatantList = document.getElementById("combatant-list");
 const combatants = [];
 
 let round = 1;
+let currentTurnIndex = 0;
 
-nextRoundButton.addEventListener("click", () => {
-    round = round + 1;
+nextTurnButton.addEventListener("click", () => {
+    if (combatants.length === 0) {
+        return;
+    }
+
+    currentTurnIndex += 1;
+
+    if (currentTurnIndex >= combatants.length) {
+        currentTurnIndex = 0;
+        round += 1;
+    }
+
     roundDisplay.textContent = "Round: " + round;
+    renderCombatants();
 });
 
 resetRoundButton.addEventListener("click", () => {
     round = 1;
+    currentTurnIndex = 0;
+    
     roundDisplay.textContent = "Round: " + round;
+    renderCombatants();
 });
 
 combatantForm.addEventListener("submit", (event) => {
@@ -47,9 +62,12 @@ combatantForm.addEventListener("submit", (event) => {
 
 function renderCombatants() {
     combatantList.replaceChildren();
-    for (const combatant of combatants) {
+    for (const [index, combatant] of combatants.entries()) {
         const listItem = document.createElement("li");
         listItem.textContent = combatant.name + " - Initiative: " + combatant.initiative;
+        if (index === currentTurnIndex) {
+            listItem.textContent = "-> " + listItem.textContent;
+        }
         
         combatantList.appendChild(listItem);
     }
