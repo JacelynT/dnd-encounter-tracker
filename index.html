@@ -12,6 +12,15 @@
       <p id="round-display">Round: 1</P>
       <button id="next-round-button" type="button">Next round</button>
       <button id="reset-round-button" type="button">Reset round</button>
+      <h2>Combatants</h2>
+      <form id="combatant-form">
+        <label for="combatant-name">Name</label>
+        <input id="combatant-name" type="text" required>
+        <label for="combatant-initiative">Initiative</label>
+        <input id="combatant-initiative" type="number" step="1" required>
+        <button type="submit">Add combatant</button>
+      </form>
+      <ul id="combatant-list"></ul>
     </main>
     <script src="scripts.js"></script>
   </body>
