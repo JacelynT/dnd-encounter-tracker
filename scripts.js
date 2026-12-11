@@ -5,6 +5,7 @@ const combatantForm = document.getElementById("combatant-form");
 const combatantNameInput = document.getElementById("combatant-name");
 const combatantInitiativeInput = document.getElementById("combatant-initiative");
 const combatantList = document.getElementById("combatant-list");
+const resetEncounterButton = document.getElementById("reset-encounter-button");
 
 const combatants = [];
 let nextCombatantId = 1;
@@ -12,6 +13,9 @@ let nextCombatantId = 1;
 let round = 1;
 let currentTurnIndex = 0;
 let encounterStarted = false;
+
+const STORAGE_KEY="dnd-encounter-tracker";
+
 
 nextTurnButton.addEventListener("click", () => {
     if (combatants.length === 0) {
@@ -29,6 +33,7 @@ nextTurnButton.addEventListener("click", () => {
 
     roundDisplay.textContent = "Round: " + round;
     renderCombatants();
+    saveEncounter();
 });
 
 resetRoundButton.addEventListener("click", () => {
@@ -38,6 +43,31 @@ resetRoundButton.addEventListener("click", () => {
     
     roundDisplay.textContent = "Round: " + round;
     renderCombatants();
+    saveEncounter();
+});
+
+resetEncounterButton.addEventListener("click", () => {
+    const confirmed = window.confirm(
+        "Clear all combatants and start a new encounter?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    combatants.length = 0;
+    nextCombatantId = 1;
+    round = 1;
+    currentTurnIndex = 0;
+    encounterStarted = false;
+
+    combatantForm.reset();
+
+    roundDisplay.textContent = "Round: " + round;
+    renderCombatants();
+    saveEncounter();
+
+    combatantNameInput.focus();
 });
 
 combatantForm.addEventListener("submit", (event) => {
@@ -72,6 +102,7 @@ combatantForm.addEventListener("submit", (event) => {
     }
 
     renderCombatants();
+    saveEncounter();
 
     combatantForm.reset();
     combatantNameInput.focus();
@@ -128,4 +159,98 @@ function removeCombatant(id) {
 
     roundDisplay.textContent = "Round: " + round;
     renderCombatants();
+    saveEncounter();
 }
+
+function saveEncounter() {
+    const encounter = {
+        combatants: combatants,
+        nextCombatantId: nextCombatantId,
+        round: round,
+        currentTurnIndex: currentTurnIndex,
+        encounterStarted: encounterStarted
+    };
+
+    try {
+        const savedText = JSON.stringify(encounter);
+        localStorage.setItem(STORAGE_KEY, savedText);
+    } catch (error) {
+        console.error("Could not save the encounter:", error);
+    }
+}
+
+function isValidEncounter(data) {
+    if (data === null || typeof data !== "object") {
+        return false;
+    }
+
+    if (!Array.isArray(data.combatants)) {
+        return false;
+    }
+
+    const validCombatants = data.combatants.every((combatant) => {
+        return combatant !== null
+            && typeof combatant === "object"
+            && Number.isInteger(combatant.id)
+            && combatant.id > 0
+            && typeof combatant.name === "string"
+            && combatant.name.trim() !== ""
+            && Number.isInteger(combatant.initiative);
+    });
+
+    if (!validCombatants) {
+        return false;
+    }
+
+    const ids = data.combatants.map((combatant) => combatant.id);
+
+    return new Set(ids).size === ids.length
+        && Number.isInteger(data.nextCombatantId)
+        && data.nextCombatantId > 0
+        && ids.every((id) => id < data.nextCombatantId)
+        && Number.isInteger(data.round)
+        && data.round >= 1
+        && typeof data.encounterStarted === "boolean"
+        && Number.isInteger(data.currentTurnIndex)
+        && data.currentTurnIndex >= 0
+        && (
+            data.combatants.length === 0
+                ? data.currentTurnIndex === 0
+                    && data.round === 1
+                    && data.encounterStarted === false
+                : data.currentTurnIndex < data.combatants.length
+        );
+}
+
+function loadEncounter() {
+    try {
+        const savedText = localStorage.getItem(STORAGE_KEY);
+
+        if (savedText === null) {
+            return;
+        }
+
+        const encounter = JSON.parse(savedText);
+
+        if (!isValidEncounter(encounter)) {
+            throw new Error("Saved encounter data is invalid.");
+        }
+
+        combatants.length = 0;
+
+        for (const combatant of encounter.combatants) {
+            combatants.push(combatant);
+        }
+
+        nextCombatantId = encounter.nextCombatantId;
+        round = encounter.round;
+        currentTurnIndex = encounter.currentTurnIndex;
+        encounterStarted = encounter.encounterStarted;
+    } catch (error) {
+        console.error("Could not load the encounter:", error);
+    }
+}
+
+loadEncounter();
+roundDisplay.textContent = "Round: " + round;
+renderCombatants();
