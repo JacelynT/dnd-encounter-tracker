@@ -3,22 +3,33 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>D&D Encounter Tracker</title>
+    <title>D&D Encounter Tracker</title> 
+    <link rel="stylesheet" href="styles.css">
   </head>
   <body>
     <main>
       <h1>D&D Encounter Tracker</h1>
       <p>Keep track of initiative, turns, and rounds.</p>
+      <section class="active-turn-panel" aria-labelledby="active-turn-heading">
+        <h2 id="active-turn-heading">Active turn</h2>
+        <p id="active-combatant-name" aria-live="polite">No combatants yet</p>
+      </section>
       <p id="round-display">Round: 1</P>
-      <button id="next-turn-button" type="button">Next turn</button>
-      <button id="reset-round-button" type="button">Reset round</button>
-      <button id="reset-encounter-button" type="button">Reset encounter</button>
+      <div class="turn-controls">
+        <button id="next-turn-button" type="button">Next turn</button>
+        <button id="reset-round-button" type="button">Restart combat</button>
+        <button id="reset-encounter-button" type="button">Reset encounter</button>
+      </div>
       <h2>Combatants</h2>
       <form id="combatant-form">
-        <label for="combatant-name">Name</label>
-        <input id="combatant-name" type="text" required>
-        <label for="combatant-initiative">Initiative</label>
-        <input id="combatant-initiative" type="number" step="1" required>
+        <div class="form-field">
+          <label for="combatant-name">Name</label>
+          <input id="combatant-name" type="text" required>
+        </div>
+        <div class="form-field">
+          <label for="combatant-initiative">Initiative</label>
+          <input id="combatant-initiative" type="number" step="1" required>
+        </div>
         <button type="submit">Add combatant</button>
       </form>
       <ul id="combatant-list"></ul>

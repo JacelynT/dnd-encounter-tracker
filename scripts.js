@@ -6,6 +6,7 @@ const combatantNameInput = document.getElementById("combatant-name");
 const combatantInitiativeInput = document.getElementById("combatant-initiative");
 const combatantList = document.getElementById("combatant-list");
 const resetEncounterButton = document.getElementById("reset-encounter-button");
+const activeCombatantName = document.getElementById("active-combatant-name");
 
 const combatants = [];
 let nextCombatantId = 1;
@@ -109,12 +110,19 @@ combatantForm.addEventListener("submit", (event) => {
 });
 
 function renderCombatants() {
+    if (combatants.length === 0) {
+        activeCombatantName.textContent = "No combatants yet";
+    } else {
+        activeCombatantName.textContent = combatants[currentTurnIndex].name;
+    }
     combatantList.replaceChildren();
-    for (const [index, combatant] of combatants.entries()) {
+    for (let offset = 0; offset < combatants.length; offset++) {
+        const index = (currentTurnIndex + offset) % combatants.length;
+        const combatant = combatants[index];
         const listItem = document.createElement("li");
         listItem.textContent = combatant.name + " - Initiative: " + combatant.initiative;
         if (index === currentTurnIndex) {
-            listItem.textContent = "-> " + listItem.textContent;
+            listItem.classList.add("active-combatant");
         }
         const removeButton = document.createElement("button");
         removeButton.type = "button";

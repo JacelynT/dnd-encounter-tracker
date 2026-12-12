@@ -1,0 +1,178 @@
+:root {
+  --background: #18191b;
+  --surface: #242629;
+  --text: #eee9df;
+  --gold: #d4ad63;
+  --gold-hover: #e7c681;
+}
+
+body {
+  margin: 0;
+  padding: 32px 20px;
+  background-color: var(--background);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+h1 {
+  color: var(--gold);
+    margin-top: 0;
+}
+
+button {
+  padding: 10px 16px;
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  background-color: var(--gold);
+  color: var(--background);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--gold-hover);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 28px;
+  background-color: var(--surface);
+  border: 1px solid #494136;
+  border-radius: 12px;
+}
+
+#round-display {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.turn-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#reset-round-button,
+#reset-encounter-button {
+  background-color: transparent;
+  color: var(--gold);
+}
+
+#reset-round-button:hover,
+#reset-encounter-button:hover {
+  background-color: #36312a;
+}
+
+#combatant-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #716758;
+  border-radius: 6px;
+  background-color: var(--background);
+  color: var(--text);
+  font: inherit;
+}
+
+input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+#combatant-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#combatant-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background-color: var(--background);
+  border: 1px solid #494136;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+#combatant-list button {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  background-color: transparent;
+  color: var(--gold);
+}
+
+#combatant-list button:hover {
+  background-color: #36312a;
+}
+
+.active-turn-panel {
+  margin: 24px 0;
+  padding: 24px;
+  text-align: center;
+  background-color: var(--background);
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+}
+
+.active-turn-panel h2 {
+  margin: 0 0 8px;
+  color: var(--gold);
+  font-size: 0.875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+#active-combatant-name {
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 3rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+#combatant-list li.active-combatant {
+  border-color: var(--gold);
+  border-left-width: 5px;
+  background-color: #302b23;
+}
+
+#combatant-list button {
+  border-color: #716758;
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
+#combatant-list button:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
